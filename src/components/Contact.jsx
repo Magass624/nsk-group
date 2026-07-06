@@ -107,7 +107,7 @@ function Contact() {
               </div>
               <div>
                 <p className="font-semibold text-gray-800">Adresse</p>
-                <p className="text-gray-600">Mamou, République de Guinée</p>
+                <p className="text-gray-600">Conakry, République de Guinée</p>
               </div>
             </div>
 
@@ -117,7 +117,7 @@ function Contact() {
               </div>
               <div>
                 <p className="font-semibold text-gray-800">Téléphone</p>
-                <p className="text-gray-600">+224 XX XX XX XX</p>
+                <p className="text-gray-600">+224 628 06 41 41</p>
               </div>
             </div>
 

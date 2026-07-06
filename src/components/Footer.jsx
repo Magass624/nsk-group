@@ -90,11 +90,11 @@ function Footer() {
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-3">
               <FaMapMarkerAlt className="mt-1 shrink-0" />
-              <span>Mamou, République de Guinée</span>
+              <span>Conakry, République de Guinée</span>
             </li>
             <li className="flex items-start gap-3">
               <FaPhoneAlt className="mt-1 shrink-0" />
-              <span>+224 XX XX XX XX</span>
+              <span>+224 628 06 41 41</span>
             </li>
             <li className="flex items-start gap-3">
               <FaEnvelope className="mt-1 shrink-0" />
