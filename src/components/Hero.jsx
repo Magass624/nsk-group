@@ -31,22 +31,6 @@ function Hero() {
             innovantes et le développement de projets professionnels dans
             plusieurs domaines clés.
           </p>
-
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
-            <a
-              href="#services"
-              className="bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition text-center"
-            >
-              Nos services
-            </a>
-
-            <a
-              href="#contact"
-              className="border-2 border-white text-white px-6 py-3 rounded-lg hover:bg-white hover:text-blue-900 transition text-center"
-            >
-              Nous contacter
-            </a>
-          </div>
         </div>
       </div>
     </section>
