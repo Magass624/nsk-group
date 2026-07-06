@@ -6,7 +6,20 @@ function Hero() {
       id="home"
       className="min-h-screen pt-24 bg-gradient-to-r from-blue-900 via-blue-700 to-blue-500 flex items-center px-4 sm:px-6"
     >
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        {/* Image : visible sur tous les écrans, plus petite sur mobile, au-dessus du texte */}
+        <div
+          className="flex justify-center order-first lg:order-last"
+          data-aos="fade-left"
+          data-aos-delay="150"
+        >
+          <img
+            src={heroImage}
+            alt="NSK Group"
+            className="w-40 sm:w-56 md:w-72 lg:w-full lg:max-w-lg rounded-2xl shadow-2xl object-cover"
+          />
+        </div>
+
         {/* Texte */}
         <div className="text-white text-center lg:text-left" data-aos="fade-right">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight">
@@ -34,19 +47,6 @@ function Hero() {
               Nous contacter
             </a>
           </div>
-        </div>
-
-        {/* Image */}
-        <div
-          className="hidden lg:flex justify-center"
-          data-aos="fade-left"
-          data-aos-delay="150"
-        >
-          <img
-            src={heroImage}
-            alt="NSK Group"
-            className="w-full max-w-lg rounded-2xl shadow-2xl object-cover"
-          />
         </div>
       </div>
     </section>
