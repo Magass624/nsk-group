@@ -1,0 +1,10 @@
+# ⚠️ TEMPORAIRE : bloque l'indexation par les moteurs de recherche
+# pendant que le site est en cours de finalisation.
+# À REMPLACER par la version "autorisée" ci-dessous le jour du lancement officiel :
+#
+# User-agent: *
+# Allow: /
+# Sitemap: https://www.nskgroup.com/sitemap.xml
+
+User-agent: *
+Disallow: /
