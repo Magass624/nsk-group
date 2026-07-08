@@ -1,11 +1,13 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import posts from "../data/posts";
+import usePosts from "../hooks/usePosts";
 import FallbackImage from "../components/FallbackImage";
 import { FaArrowLeft } from "react-icons/fa";
 
 function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString("fr-FR", {
+  const d = new Date(dateStr);
+  if (isNaN(d)) return dateStr;
+  return d.toLocaleDateString("fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -14,9 +16,27 @@ function formatDate(dateStr) {
 
 function BlogPost() {
   const { slug } = useParams();
+  const { posts, loading, error } = usePosts();
+
+  if (loading) {
+    return (
+      <div className="pt-32 pb-20 px-4 sm:px-6 min-h-screen text-center text-gray-500">
+        Chargement de l'article...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="pt-32 pb-20 px-4 sm:px-6 min-h-screen text-center text-red-600">
+        Impossible de charger l'article pour le moment. ({error})
+      </div>
+    );
+  }
+
   const post = posts.find((p) => p.slug === slug);
 
-  // Si l'article n'existe pas (mauvaise URL), redirige vers la liste des actualités
+  // Si l'article n'existe pas ou n'est pas publié, redirige vers la liste
   if (!post) {
     return <Navigate to="/actualites" replace />;
   }
@@ -43,9 +63,11 @@ function BlogPost() {
             <FaArrowLeft size={14} /> Retour aux actualités
           </Link>
 
-          <span className="inline-block text-xs font-semibold text-blue-900 bg-blue-50 px-3 py-1 rounded-full mb-4">
-            {post.category}
-          </span>
+          {post.category && (
+            <span className="inline-block text-xs font-semibold text-blue-900 bg-blue-50 px-3 py-1 rounded-full mb-4">
+              {post.category}
+            </span>
+          )}
 
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 leading-tight">
             {post.title}

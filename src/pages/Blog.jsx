@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import posts from "../data/posts";
+import usePosts from "../hooks/usePosts";
 import FallbackImage from "../components/FallbackImage";
 
 function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString("fr-FR", {
+  const d = new Date(dateStr);
+  if (isNaN(d)) return dateStr;
+  return d.toLocaleDateString("fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -12,6 +14,8 @@ function formatDate(dateStr) {
 }
 
 function Blog() {
+  const { posts, loading, error } = usePosts();
+
   return (
     <>
       <Helmet>
@@ -31,6 +35,24 @@ function Blog() {
             Suivez les dernières nouvelles, projets et annonces de NSK Group.
           </p>
 
+          {loading && (
+            <p className="text-center text-gray-500">
+              Chargement des actualités...
+            </p>
+          )}
+
+          {error && (
+            <p className="text-center text-red-600">
+              Impossible de charger les actualités pour le moment. ({error})
+            </p>
+          )}
+
+          {!loading && !error && posts.length === 0 && (
+            <p className="text-center text-gray-500">
+              Aucune actualité publiée pour le moment.
+            </p>
+          )}
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {posts.map((post) => (
               <Link
@@ -47,9 +69,11 @@ function Blog() {
                 </div>
 
                 <div className="p-6">
-                  <span className="inline-block text-xs font-semibold text-blue-900 bg-blue-50 px-3 py-1 rounded-full mb-3">
-                    {post.category}
-                  </span>
+                  {post.category && (
+                    <span className="inline-block text-xs font-semibold text-blue-900 bg-blue-50 px-3 py-1 rounded-full mb-3">
+                      {post.category}
+                    </span>
+                  )}
                   <h2 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-900 transition">
                     {post.title}
                   </h2>
